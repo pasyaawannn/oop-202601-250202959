@@ -22,8 +22,8 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 - Pertanyaan: 09:00-11:00 dan 11:00-13:00 pada aset yang sama bentrok atau tidak?
 - Keputusan: tidak bentrok
 - Alasan: waktu selesai peminjaman pertama sama dengan waktu mulai peminjaman kedua, tidak tumpang tindih
-- Dampak ke kode: (belum diimplementasi)
-- Tes yang membuktikan: (belum implementasi)
+- Dampak ke kode: JadwalPeminjaman.bentrok()
+- Tes yang membuktikan: BatasBentrokTest.selesaiSamaDenganMulaiTidakBentrok
 
 ## A-02: perhitungan denda per hari
 - Pertanyaan: bagaimana denda dihitung bila terlambat 1 menit atau 25 jam?

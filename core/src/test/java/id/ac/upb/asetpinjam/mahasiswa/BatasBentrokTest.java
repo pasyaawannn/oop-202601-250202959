@@ -1,6 +1,12 @@
 package id.ac.upb.asetpinjam.mahasiswa;
 
-import org.junit.jupiter.api.Disabled;
+import static id.ac.upb.asetpinjam.TestSupport.pinjam;
+import static org.assertj.core.api.Assertions.assertThat;
+
+import id.ac.upb.asetpinjam.TestSupport;
+import id.ac.upb.asetpinjam.config.Varian;
+import id.ac.upb.asetpinjam.jadwal.JadwalPeminjaman;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -12,12 +18,28 @@ import org.junit.jupiter.api.Test;
  *
  * <p>Syarat minggu 10: folder ini memuat minimal 8 tes (tidak termasuk contoh bawaan ini).
  */
+@Tag("week7")
 class BatasBentrokTest {
 
     @Test
-    @Disabled("Isi dengan keputusan Anda tentang batas waktu bentrok")
-    void selesaiSamaDenganMulai() {
-        // TODO: buat dua peminjaman pada aset yang sama, satu selesai tepat saat yang lain mulai,
-        // lalu nyatakan hasil yang Anda putuskan dengan assertThat(...).
+    void selesaiSamaDenganMulaiTidakBentrok() {
+        JadwalPeminjaman jadwal = new JadwalPeminjaman(Varian.aktif().kuotaLaptop);
+        var aset = TestSupport.ruang("R-01");
+        jadwal.tambah(pinjam("P-01", TestSupport.peminjam("PM1"), aset, 9, 11));
+
+        var berikutnya = pinjam("P-02", TestSupport.peminjam("PM2"), aset, 11, 13);
+
+        assertThat(jadwal.bentrok(berikutnya)).isFalse();
+    }
+
+    @Test
+    void tumpangTindihBentrok() {
+        JadwalPeminjaman jadwal = new JadwalPeminjaman(Varian.aktif().kuotaLaptop);
+        var aset = TestSupport.ruang("R-02");
+        jadwal.tambah(pinjam("P-03", TestSupport.peminjam("PM1"), aset, 9, 12));
+
+        var berikutnya = pinjam("P-04", TestSupport.peminjam("PM2"), aset, 10, 13);
+
+        assertThat(jadwal.bentrok(berikutnya)).isTrue();
     }
 }

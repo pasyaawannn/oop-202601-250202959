@@ -46,6 +46,20 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 - Dampak ke kode: DendaProgresif.java
 - Tes yang membuktikan: Minggu05AbstraksiTest
 
+## A-05: DIAJUKAN dihitung dalam kuota
+- Pertanyaan: apakah peminjaman berstatus DIAJUKAN dihitung dalam kuota laptop?
+- Keputusan: tidak, hanya DISETUJUI dan DIPINJAM yang dihitung
+- Alasan: DIAJUKAN belum tentu disetujui sehingga tidak adil mengurangi kuota
+- Dampak ke kode: JadwalPeminjaman.ajukan()
+- Tes yang membuktikan: Minggu09ExceptionTest
+
+## A-06: DITOLAK/DIBATALKAN menempati jadwal
+- Pertanyaan: apakah DITOLAK atau DIBATALKAN masih menempati jadwal?
+- Keputusan: tidak, bentrok hanya diperiksa tanpa memperhatikan status
+- Alasan: peminjaman yang ditolak atau dibatalkan tidak aktif sehingga tidak perlu menempati jadwal
+- Dampak ke kode: JadwalPeminjaman.bentrok()
+- Tes yang membuktikan: Minggu09ExceptionTest
+
 ## Asumsi lain
 
 Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.

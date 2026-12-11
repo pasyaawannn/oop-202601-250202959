@@ -40,6 +40,7 @@ Ikuti bab-bab di bawah ini secara berurutan:
 | 07 | [Integrasi Akhir dan Docker Compose](07-integrasi-akhir-dan-docker-compose-minggu-14.md) | Implementasi JDBC `AsetRepository` tanpa merusak tes lama, endpoint peminjaman, `Dockerfile`, `docker-compose.yml`, `asumsi.md`, UML akhir, laporan | Minggu 14 |
 | 08 | [Ulasan Kode Sejawat, Dokumentasi, dan UAS](08-ulasan-kode-dokumentasi-dan-uas-minggu-15-16.md) | Pull request, mengulas 2 PR rekan, README/JavaDoc/OpenAPI, video demo 5 menit, change request lab tanpa AI, verifikasi lisan | Minggu 15–16 |
 | 09 | [Troubleshooting dan Checklist Akhir](09-troubleshooting-dan-checklist.md) | Kamus error Java/Maven/PowerShell/Docker/Spring/CI dan daftar periksa akhir FR-1 sampai FR-7 | Semua Minggu |
+| 10 | [Panduan Persiapan dan Skenario Demo](10-panduan-persiapan-dan-skenario-demo.md) | Checklist H-1, payload JSON & smoke test siap pakai, naskah demo 5 menit, dan navigasi verifikasi lisan | Minggu 14 & 16 |
 
 ---
 

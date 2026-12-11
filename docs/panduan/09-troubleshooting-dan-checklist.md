@@ -85,4 +85,4 @@ Gunakan bab ini jika Anda menemui kendala teknis di terminal, IDE, Docker, Sprin
 
 ---
 
-**Navigasi:** [Sebelumnya: 08. Ulasan Kode, Dokumentasi & UAS](08-ulasan-kode-dokumentasi-dan-uas-minggu-15-16.md) | [Daftar Isi](README.md)
+**Navigasi:** [Sebelumnya: 08. Ulasan Kode, Dokumentasi & UAS](08-ulasan-kode-dokumentasi-dan-uas-minggu-15-16.md) | [Daftar Isi](README.md) | **Berikutnya:** [10. Panduan Persiapan dan Skenario Demo](10-panduan-persiapan-dan-skenario-demo.md)

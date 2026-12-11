@@ -58,7 +58,7 @@ Dosen akan menentukan **dua PR rekan** yang harus Anda ulas. Berikan komentar di
 UAS bernilai **20%** total mata kuliah, terdiri dari **Demo (10%)** dan **Change Request di Lab (10%)**, ditambah **Verifikasi Lisan**.
 
 ### 1. Panduan Video Demo 5 Menit (10%)
-Anda merekam demo berdurasi **maksimal 5 menit**, mengunggahnya sesuai ketentuan Moodle, dan melampirkan tautan repositori Anda.
+Anda merekam demo berdurasi **maksimal 5 menit**, mengunggahnya sesuai ketentuan Moodle, dan melampirkan tautan repositori Anda. Untuk naskah langkah demi langkah, paket payload JSON, dan skrip smoke test siap pakai sebelum merekam atau demo langsung, ikuti **[10. Panduan Persiapan dan Skenario Demo](10-panduan-persiapan-dan-skenario-demo.md)**.
 
 #### Rencana Pembagian Waktu (Storyboard 5 Menit)
 | Menit | Fokus Tampilan | Hal yang Wajib Ditunjukkan |

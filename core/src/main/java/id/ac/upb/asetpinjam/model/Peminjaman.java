@@ -72,7 +72,7 @@ public class Peminjaman {
         default -> false;
     };
     if (!sah) {
-        throw new StatusTidakSahException(this.status.name(), baru.name());
+        throw new StatusTidakSahException(this.status.name(), String.valueOf(baru));
     }
     this.status = baru;
     }

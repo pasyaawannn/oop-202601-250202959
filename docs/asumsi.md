@@ -55,10 +55,38 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 
 ## A-06: DITOLAK/DIBATALKAN menempati jadwal
 - Pertanyaan: apakah DITOLAK atau DIBATALKAN masih menempati jadwal?
-- Keputusan: tidak, bentrok hanya diperiksa tanpa memperhatikan status
-- Alasan: peminjaman yang ditolak atau dibatalkan tidak aktif sehingga tidak perlu menempati jadwal
-- Dampak ke kode: JadwalPeminjaman.bentrok()
-- Tes yang membuktikan: Minggu09ExceptionTest
+- Keputusan: tidak, peminjaman berstatus DITOLAK atau DIBATALKAN dilewati saat memeriksa bentrok
+- Alasan: peminjaman yang sudah ditolak atau dibatalkan tidak aktif sehingga tidak perlu menempati jadwal
+- Dampak ke kode: JadwalPeminjaman.bentrok() melewati status DITOLAK dan DIBATALKAN
+- Tes yang membuktikan: AturanMahasiswaTest.ditolakTidakMenempatiJadwal, AturanMahasiswaTest.dibatalkanTidakMenempatiJadwal
+
+## A-07: meminjam aset yang sama dua kali pada hari yang sama
+- Pertanyaan: bolehkah satu peminjam meminjam aset yang sama dua kali pada hari yang sama?
+- Keputusan: boleh, selama rentang waktunya tidak bentrok
+- Alasan: tidak ada aturan pasti yang melarang, dan bentrok sudah dijaga oleh bentrok()
+- Dampak ke kode: tidak ada aturan tambahan, hanya JadwalPeminjaman.bentrok()
+- Tes yang membuktikan: AturanMahasiswaTest.asetSamaDuaKaliSehariBolehJikaTidakBentrok
+
+## A-08: kondisi aset memburuk saat kembali tanpa saksi
+- Pertanyaan: siapa menanggung biaya bila kondisi aset saat kembali lebih buruk dan tidak ada saksi?
+- Keputusan: peminjam yang menanggung
+- Alasan: aset berada dalam tanggung jawab peminjam selama status DIPINJAM
+- Dampak ke kode: belum diimplementasikan, hanya keputusan kebijakan
+- Tes yang membuktikan: belum ada
+
+## A-09: aset rusak setelah pengajuan disetujui
+- Pertanyaan: apa yang terjadi pada pengajuan DISETUJUI bila aset dinyatakan rusak sebelum serah terima?
+- Keputusan: petugas membatalkan pengajuan (DISETUJUI ke DIBATALKAN) dan status aset diubah menjadi RUSAK
+- Alasan: aset rusak tidak boleh dipinjam, dan DISETUJUI ke DIBATALKAN adalah perpindahan yang sah
+- Dampak ke kode: Peminjaman.ubahStatus dan Aset.bisaDipinjam. Pembatalan dilakukan manual, tidak otomatis
+- Tes yang membuktikan: belum ada
+
+## A-10: pembatalan mendadak
+- Pertanyaan: apakah pembatalan kurang dari 1 jam sebelum mulai dikenai sanksi? Bolehkah DIAJUKAN langsung DIBATALKAN?
+- Keputusan: tidak ada sanksi waktu, dan DIAJUKAN tidak boleh langsung DIBATALKAN (hanya DISETUJUI yang boleh)
+- Alasan: mengikuti tabel perpindahan di aturan-bisnis.md, dan kode tidak membandingkan waktu pembatalan dengan waktu mulai
+- Dampak ke kode: Peminjaman.ubahStatus melempar StatusTidakSahException untuk DIAJUKAN ke DIBATALKAN
+- Tes yang membuktikan: AturanMahasiswaTest.diajukanTidakBisaLangsungDibatalkan
 
 ## Asumsi lain
 

@@ -88,6 +88,27 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 - Dampak ke kode: Peminjaman.ubahStatus melempar StatusTidakSahException untuk DIAJUKAN ke DIBATALKAN
 - Tes yang membuktikan: AturanMahasiswaTest.diajukanTidakBisaLangsungDibatalkan
 
+## A-11: pemetaan hierarki aset ke satu tabel
+- Pertanyaan: bagaimana Ruang, Laptop, dan AlatLab dipetakan ke tabel database?
+- Keputusan: satu tabel aset dengan kolom jenis sebagai pembeda. Kolom khusus jenis lain diisi NULL, dan skema bawaan dosen tidak diubah
+- Alasan: semua() dan cariByKode() cukup membaca satu tabel tanpa join, dan skema dari dosen sudah menyediakan kolom untuk tiap jenis
+- Dampak ke kode: JdbcAsetDAO (isiAtributJenis memakai setNull, petakan membuat objek lewat AsetFactory)
+- Tes yang membuktikan: DaoMahasiswaTest.ruangDanLaptopTersimpanDenganAtributMasingMasing, Minggu11DaoTest
+
+## A-12: peminjam disimpan bersama peminjaman
+- Pertanyaan: bagaimana jika peminjam belum ada di tabel peminjam saat peminjaman disimpan?
+- Keputusan: JdbcPeminjamanDAO.simpan menyimpan baris peminjam lebih dulu bila belum ada (ON CONFLICT DO NOTHING), baru menyimpan peminjaman
+- Alasan: tabel peminjaman punya foreign key ke peminjam, dan tidak ada DAO khusus peminjam
+- Dampak ke kode: JdbcPeminjamanDAO.simpan
+- Tes yang membuktikan: DaoMahasiswaTest.peminjamBaruIkutTersimpanBersamaPeminjaman, Minggu11DaoTest
+
+## A-13: PostgreSQL dipasang langsung, bukan lewat Docker
+- Pertanyaan: bagaimana database dijalankan untuk minggu 11?
+- Keputusan: PostgreSQL 16 dipasang langsung di Windows, dengan user dan database asetpinjam, lalu sql/schema.sql dan sql/seed.sql dimuat lewat psql
+- Alasan: laptop berspesifikasi terbatas (Celeron, RAM 8 GB), dan panduan dosen membolehkan jalur ini untuk minggu 11
+- Dampak ke kode: tidak ada, Koneksi.baru() hanya membaca DB_URL, DB_USER, dan DB_PASSWORD
+- Tes yang membuktikan: Minggu11DaoTest, DaoMahasiswaTest
+
 ## Asumsi lain
 
 Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.

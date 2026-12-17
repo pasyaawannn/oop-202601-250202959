@@ -109,6 +109,13 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 - Dampak ke kode: tidak ada, Koneksi.baru() hanya membaca DB_URL, DB_USER, dan DB_PASSWORD
 - Tes yang membuktikan: Minggu11DaoTest, DaoMahasiswaTest
 
+## A-14: pemetaan AsetRequest ke atribut AsetFactory
+- Pertanyaan: bagaimana AsetRequest dipetakan ke atribut AsetFactory, terutama bila ada atribut yang null?
+- Keputusan: AsetService memilih atribut sesuai jenis. Bila ada atribut yang dibutuhkan jenis itu bernilai null, service meneruskan array kosong sehingga AsetFactory menolaknya dengan IllegalArgumentException
+- Alasan: menghindari NullPointerException, dan pesan error tetap seragam dari AsetFactory. GlobalExceptionHandler mengubahnya menjadi HTTP 400
+- Dampak ke kode: AsetService.atributUntuk dan GlobalExceptionHandler.argumenSalah
+- Tes yang membuktikan: Minggu12AsetApiTest, dan uji manual di Swagger (POST tanpa kapasitas menghasilkan 400 dengan pesan "Jenis RUANG butuh 1 atribut, diberikan 0")
+
 ## Asumsi lain
 
 Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.
